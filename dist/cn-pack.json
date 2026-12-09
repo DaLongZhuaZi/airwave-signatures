@@ -1,9 +1,9 @@
 {
     "format": "fieldwatch-signatures",
     "formatVersion": 1,
-    "exportedAt": "2026-10-11T07:50:53Z",
+    "exportedAt": "2026-12-09T09:30:17Z",
     "appVersion": "stock",
-    "catalogVersion": 102,
+    "catalogVersion": 142,
     "fleets": [
         {
             "id": "fleet-dahua",
@@ -95,6 +95,14 @@
                 {
                     "kind": "OUI",
                     "text": "3C:EF:8C",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "40:12:33",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -358,6 +366,14 @@
                     "enabled": true
                 },
                 {
+                    "kind": "VENDOR_IE_OUI",
+                    "text": "26:37:12",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": null,
+                    "enabled": true
+                },
+                {
                     "kind": "OUI",
                     "text": "04:A8:5A",
                     "companyId": 0,
@@ -376,6 +392,14 @@
                 {
                     "kind": "OUI",
                     "text": "20:1F:55",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "24:91:23",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -490,7 +514,7 @@
             "peerWindowSec": 60,
             "clusterByOui": false,
             "sequentialMac": false,
-            "notes": "DJI aircraft, controller, or setup Wi-Fi. Handheld Osmo cameras are the Osmo row. Power stations named Power2000 are the DJI Power row. In-flight digital license plate is the Remote ID row.",
+            "notes": "DJI aircraft, controller, or setup Wi-Fi. Handheld Osmo cameras are the Osmo row. Power stations named Power2000 are the DJI Power row. The older DroneID beacon, vendor IE 26:37:12, labels this row and does not fill a position. In-flight ASTM Remote ID is the Remote ID row.",
             "attentionNote": "",
             "builtIn": true,
             "kind": "DRONE",
@@ -562,6 +586,14 @@
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": null,
+                    "enabled": true
+                },
+                {
+                    "kind": "NAME_GLOB",
+                    "text": "HAP_*",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
                     "enabled": true
                 },
                 {
@@ -1257,8 +1289,8 @@
             "peerWindowSec": 60,
             "clusterByOui": false,
             "sequentialMac": false,
-            "notes": "Hikvision camera. Common on commercial CCTV and some public poles.",
-            "attentionNote": "Hikvision cameras. Common on commercial CCTV and some public poles. Name-only. Pattern match, not that camera. Look with your eyes.",
+            "notes": "Hikvision camera. Common on commercial CCTV and some public poles. A Wi-Fi name that starts with HAP_ is the setup hotspot, and it is often off.",
+            "attentionNote": "Hikvision cameras. Common on commercial CCTV and some public poles. A Wi-Fi name that starts with HAP_ is the setup hotspot. The word Hikvision is the other hit. Pattern match, not that camera. Look with your eyes.",
             "builtIn": true,
             "kind": "SURVEILLANCE"
         },
@@ -1439,6 +1471,22 @@
                     "enabled": true
                 },
                 {
+                    "kind": "NAME_GLOB",
+                    "text": "SmartLife-????",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "NAME_GLOB",
+                    "text": "SmartLife_????",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
                     "kind": "OUI",
                     "text": "00:33:7A",
                     "companyId": 0,
@@ -1489,6 +1537,14 @@
                 {
                     "kind": "OUI",
                     "text": "20:F1:B2",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "2C:1D:BB",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -1617,6 +1673,14 @@
                 {
                     "kind": "OUI",
                     "text": "A8:80:55",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "A8:AB:18",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -1779,7 +1843,7 @@
             "peerWindowSec": 60,
             "clusterByOui": false,
             "sequentialMac": false,
-            "notes": "Tuya plug, light, camera, or sensor. Dense in some apartments. Decoded fields can show whether it is bound.",
+            "notes": "Tuya plug, light, camera, or sensor. Dense in some apartments. Decoded fields can show whether it is bound. A setup Wi-Fi name is SmartLife- or SmartLife_ plus four characters. That name is only on during pairing.",
             "attentionNote": "",
             "builtIn": true,
             "kind": "HOME",
@@ -1825,6 +1889,32 @@
                     }
                 ]
             }
+        },
+        {
+            "id": "fleet-mibeacon-afwxkg220000",
+            "name": "LineHope AFWXKG220000",
+            "enabled": true,
+            "matchAny": true,
+            "colorIndex": 4,
+            "rules": [
+                {
+                    "kind": "SERVICE_DATA",
+                    "text": "FE95",
+                    "companyId": 0,
+                    "dataPrefixHex": "A378",
+                    "radio": "BLE",
+                    "enabled": true,
+                    "offset": 2
+                }
+            ],
+            "minPeers": 0,
+            "peerWindowSec": 60,
+            "clusterByOui": false,
+            "sequentialMac": false,
+            "notes": "MiBeacon product 0x78A3 (Wireless Switch). FE95 service data, product ID at offset 2. Source: Bluetooth-Devices/xiaomi-ble DEVICE_TYPES.",
+            "attentionNote": "",
+            "builtIn": true,
+            "kind": "HOME"
         },
         {
             "id": "fleet-mibeacon-es3",
@@ -1926,6 +2016,32 @@
             "clusterByOui": false,
             "sequentialMac": false,
             "notes": "MiBeacon product 0x3F4C (Seat Pressure Sensor). FE95 service data, product ID at offset 2. Source: Bluetooth-Devices/xiaomi-ble DEVICE_TYPES.",
+            "attentionNote": "",
+            "builtIn": true,
+            "kind": "HOME"
+        },
+        {
+            "id": "fleet-mibeacon-qjiang-sensor-ht-002",
+            "name": "RSH qjiang.sensor_ht.002",
+            "enabled": true,
+            "matchAny": true,
+            "colorIndex": 4,
+            "rules": [
+                {
+                    "kind": "SERVICE_DATA",
+                    "text": "FE95",
+                    "companyId": 0,
+                    "dataPrefixHex": "3D61",
+                    "radio": "BLE",
+                    "enabled": true,
+                    "offset": 2
+                }
+            ],
+            "minPeers": 0,
+            "peerWindowSec": 60,
+            "clusterByOui": false,
+            "sequentialMac": false,
+            "notes": "MiBeacon product 0x613D (Temperature/Humidity Sensor). FE95 service data, product ID at offset 2. Source: Bluetooth-Devices/xiaomi-ble DEVICE_TYPES.",
             "attentionNote": "",
             "builtIn": true,
             "kind": "HOME"
@@ -2874,13 +2990,22 @@
                     "radio": "BLE",
                     "enabled": true,
                     "offset": 2
+                },
+                {
+                    "kind": "SERVICE_DATA",
+                    "text": "FE95",
+                    "companyId": 0,
+                    "dataPrefixHex": "C24F",
+                    "radio": "BLE",
+                    "enabled": true,
+                    "offset": 2
                 }
             ],
             "minPeers": 0,
             "peerWindowSec": 60,
             "clusterByOui": false,
             "sequentialMac": false,
-            "notes": "MiBeacon product 0x30D9, 0x3BD5, 0x48CF (Body Composition Scale). FE95 service data, product ID at offset 2. Source: Bluetooth-Devices/xiaomi-ble DEVICE_TYPES.",
+            "notes": "MiBeacon product 0x30D9, 0x3BD5, 0x48CF, 0x4FC2 (Body Composition Scale). FE95 service data, product ID at offset 2. Source: Bluetooth-Devices/xiaomi-ble DEVICE_TYPES.",
             "attentionNote": "",
             "builtIn": true,
             "kind": "HEALTH"
@@ -2944,13 +3069,22 @@
                     "radio": "BLE",
                     "enabled": true,
                     "offset": 2
+                },
+                {
+                    "kind": "SERVICE_DATA",
+                    "text": "FE95",
+                    "companyId": 0,
+                    "dataPrefixHex": "BD78",
+                    "radio": "BLE",
+                    "enabled": true,
+                    "offset": 2
                 }
             ],
             "minPeers": 0,
             "peerWindowSec": 60,
             "clusterByOui": false,
             "sequentialMac": false,
-            "notes": "MiBeacon product 0x4B05 (Body Composition Scale). FE95 service data, product ID at offset 2. Source: Bluetooth-Devices/xiaomi-ble DEVICE_TYPES.",
+            "notes": "MiBeacon product 0x4B05, 0x78BD (Body Composition Scale). FE95 service data, product ID at offset 2. Source: Bluetooth-Devices/xiaomi-ble DEVICE_TYPES.",
             "attentionNote": "",
             "builtIn": true,
             "kind": "HEALTH"
@@ -4023,6 +4157,32 @@
             "kind": "HOME"
         },
         {
+            "id": "fleet-mibeacon-zhiee-flood-sj01",
+            "name": "Xiaomi zhiee.flood.sj01",
+            "enabled": true,
+            "matchAny": true,
+            "colorIndex": 4,
+            "rules": [
+                {
+                    "kind": "SERVICE_DATA",
+                    "text": "FE95",
+                    "companyId": 0,
+                    "dataPrefixHex": "1277",
+                    "radio": "BLE",
+                    "enabled": true,
+                    "offset": 2
+                }
+            ],
+            "minPeers": 0,
+            "peerWindowSec": 60,
+            "clusterByOui": false,
+            "sequentialMac": false,
+            "notes": "MiBeacon product 0x7712 (Water Leak Sensor). FE95 service data, product ID at offset 2. Source: Bluetooth-Devices/xiaomi-ble DEVICE_TYPES.",
+            "attentionNote": "",
+            "builtIn": true,
+            "kind": "HOME"
+        },
+        {
             "id": "fleet-mibeacon-esm787",
             "name": "Yanmi ESM787",
             "enabled": true,
@@ -4044,6 +4204,32 @@
             "clusterByOui": false,
             "sequentialMac": false,
             "notes": "MiBeacon product 0x78DB (Temperature/Humidity Sensor). FE95 service data, product ID at offset 2. Source: Bluetooth-Devices/xiaomi-ble DEVICE_TYPES.",
+            "attentionNote": "",
+            "builtIn": true,
+            "kind": "HOME"
+        },
+        {
+            "id": "fleet-mibeacon-mho-h413",
+            "name": "ZenMeasure MHO-H413",
+            "enabled": true,
+            "matchAny": true,
+            "colorIndex": 4,
+            "rules": [
+                {
+                    "kind": "SERVICE_DATA",
+                    "text": "FE95",
+                    "companyId": 0,
+                    "dataPrefixHex": "DF6B",
+                    "radio": "BLE",
+                    "enabled": true,
+                    "offset": 2
+                }
+            ],
+            "minPeers": 0,
+            "peerWindowSec": 60,
+            "clusterByOui": false,
+            "sequentialMac": false,
+            "notes": "MiBeacon product 0x6BDF (CO2 Monitor Lite). FE95 service data, product ID at offset 2. Source: Bluetooth-Devices/xiaomi-ble DEVICE_TYPES.",
             "attentionNote": "",
             "builtIn": true,
             "kind": "HOME"
@@ -4698,6 +4884,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "14:5C:DA",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "14:5E:69",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -4787,6 +4981,14 @@
                 {
                     "kind": "OUI",
                     "text": "20:64:CB",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "20:6D:9A",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -9431,6 +9633,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "48:13:18",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "48:28:2F",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -10095,6 +10305,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "74:3E:EA",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "74:4A:A4",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -10240,6 +10458,14 @@
                 {
                     "kind": "OUI",
                     "text": "7C:7D:21",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "7C:86:F3",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -10695,6 +10921,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "98:98:91",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "98:9A:B9",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -11088,6 +11322,14 @@
                 {
                     "kind": "OUI",
                     "text": "B8:DD:71",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "B8:E3:BF",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -11608,6 +11850,14 @@
                 {
                     "kind": "OUI",
                     "text": "D8:55:A3",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "D8:60:E6",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -12922,6 +13172,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "2C:17:19",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "30:09:C0",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -13010,6 +13268,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "44:58:E4",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "44:80:EB",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -13075,6 +13341,14 @@
                 {
                     "kind": "OUI",
                     "text": "60:1D:91",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "60:8D:28",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -13323,6 +13597,14 @@
                 {
                     "kind": "OUI",
                     "text": "A8:96:75",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "A8:D8:8D",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -13602,6 +13884,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "E4:22:24",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "E4:26:D5",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -13643,6 +13933,14 @@
                 {
                     "kind": "OUI",
                     "text": "EC:ED:73",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "F0:2E:7A",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -13947,6 +14245,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "10:01:8C",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "10:2A:B3",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -14164,6 +14470,14 @@
                 {
                     "kind": "OUI",
                     "text": "24:11:45",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "24:1F:BE",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -14715,6 +15029,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "50:EE:F8",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "50:FE:39",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -14724,6 +15046,14 @@
                 {
                     "kind": "OUI",
                     "text": "54:48:E6",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "54:C7:1E",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -15171,6 +15501,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "80:87:8F",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "80:8F:97",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -15228,6 +15566,14 @@
                 {
                     "kind": "OUI",
                     "text": "88:52:EB",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "88:54:E0",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -16035,6 +16381,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "D4:D9:6A",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "D4:DA:21",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -16100,6 +16454,14 @@
                 {
                     "kind": "OUI",
                     "text": "D8:ED:A8",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "DC:32:97",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -16712,463 +17074,6 @@
             "kind": "HOME"
         },
         {
-            "id": "fleet-vendor-midea",
-            "name": "Midea",
-            "enabled": true,
-            "matchAny": true,
-            "colorIndex": 4,
-            "rules": [
-                {
-                    "kind": "NAME_GLOB",
-                    "text": "Midea*",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "04:D6:F4",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "10:2C:8D",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "18:41:C3",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "24:27:30",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "24:59:E5",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "2C:E6:4D",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "30:52:23",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "30:B2:37",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "34:5B:BB",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "38:21:87",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "38:2F:B0",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "3C:20:93",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "44:35:D3",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "50:2D:BB",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "50:5E:3A",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "54:92:6A",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "54:B8:74",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "60:7A:D8",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "6C:CB:7F",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "70:86:CE",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "80:3E:4F",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "80:76:C2",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "84:7C:9B",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "88:F2:BD",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "8C:3F:44",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "94:36:8B",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "9C:C1:2D",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "A0:68:1C",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "A0:99:21",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "A4:2A:26",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "A8:40:7D",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "AC:72:DD",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "AC:93:C4",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "B0:78:39",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "B0:96:EA",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "B4:90:E5",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "B8:0B:DA",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "B8:8C:29",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "BC:04:35",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "BC:89:F8",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "C0:84:FF",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "C0:88:40",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "C4:39:60",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "D4:50:EE",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "D4:84:57",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "D8:34:1C",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "D8:D2:61",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "E8:22:81",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "E8:F0:94",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "F0:C9:D1",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "F4:66:39",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "F8:2A:53",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "F8:D5:54",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "FC:DF:00",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                }
-            ],
-            "minPeers": 0,
-            "peerWindowSec": 60,
-            "clusterByOui": false,
-            "sequentialMac": false,
-            "notes": "IEEE MA-L vendor block (GD Midea Air-Conditioning / Midea Group). Anchored to avoid Limidea.",
-            "attentionNote": "",
-            "builtIn": true,
-            "kind": "HOME"
-        },
-        {
             "id": "fleet-vendor-haier",
             "name": "Haier",
             "enabled": true,
@@ -17458,79 +17363,6 @@
             "kind": "HOME"
         },
         {
-            "id": "fleet-vendor-gree",
-            "name": "Gree",
-            "enabled": true,
-            "matchAny": true,
-            "colorIndex": 4,
-            "rules": [
-                {
-                    "kind": "NAME_GLOB",
-                    "text": "Gree*",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "04:47:CA",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "50:2C:C6",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "58:0D:0D",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "7C:B8:E6",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "94:24:B8",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "C0:39:37",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                }
-            ],
-            "minPeers": 0,
-            "peerWindowSec": 60,
-            "clusterByOui": false,
-            "sequentialMac": false,
-            "notes": "IEEE MA-L vendor block (GREE Electric Appliances, Inc. of Zhuhai). Full-name pattern avoids the many unrelated Green* companies.",
-            "attentionNote": "",
-            "builtIn": true,
-            "kind": "HOME"
-        },
-        {
             "id": "fleet-vendor-hisense",
             "name": "Hisense",
             "enabled": true,
@@ -17603,6 +17435,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "18:89:47",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "1C:69:32",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -17620,6 +17460,14 @@
                 {
                     "kind": "OUI",
                     "text": "20:BE:B4",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "24:0E:1F",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -17660,6 +17508,14 @@
                 {
                     "kind": "OUI",
                     "text": "40:CD:7A",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "4C:A6:37",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -18092,6 +17948,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "D4:05:11",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "D8:14:DF",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -18437,6 +18301,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "54:C2:7D",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "5C:C6:D0",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -18726,6 +18598,14 @@
                 {
                     "kind": "OUI",
                     "text": "E0:28:B1",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "E4:FD:9D",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -21419,6 +21299,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "18:21:62",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "18:C0:09",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -21708,6 +21596,14 @@
                 {
                     "kind": "OUI",
                     "text": "48:BD:3D",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "4C:E2:0C",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -22139,6 +22035,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "84:41:3C",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "84:65:69",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -22284,6 +22188,14 @@
                 {
                     "kind": "OUI",
                     "text": "98:20:44",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "98:84:C1",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -22685,151 +22597,6 @@
             "kind": "SURVEILLANCE"
         },
         {
-            "id": "fleet-vendor-ezviz",
-            "name": "EZVIZ",
-            "enabled": true,
-            "matchAny": true,
-            "colorIndex": 2,
-            "rules": [
-                {
-                    "kind": "NAME_GLOB",
-                    "text": "EZVIZ*",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "0C:A6:4C",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "20:BB:BC",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "34:C6:DD",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "38:F2:5D",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "54:D6:0D",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "58:8F:CF",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "64:24:4D",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "64:F2:FB",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "78:A6:A0",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "78:C1:AE",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "94:EC:13",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "AC:1C:26",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "EC:97:E0",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "F4:70:18",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                },
-                {
-                    "kind": "OUI",
-                    "text": "FC:24:22",
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "radio": "WIFI",
-                    "enabled": true
-                }
-            ],
-            "minPeers": 0,
-            "peerWindowSec": 60,
-            "clusterByOui": false,
-            "sequentialMac": false,
-            "notes": "IEEE MA-L vendor block (Hangzhou Ezviz Software). Hikvision sub-brand with its own IEEE entity; no OUI overlap with Hikvision.",
-            "attentionNote": "",
-            "builtIn": true,
-            "kind": "SURVEILLANCE"
-        },
-        {
             "id": "fleet-vendor-anker",
             "name": "Anker",
             "enabled": true,
@@ -23026,6 +22793,14 @@
                 {
                     "kind": "OUI",
                     "text": "1C:D1:D7",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "24:4B:56",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -23549,6 +23324,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "1C:64:65",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "1C:69:20",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -23646,6 +23429,14 @@
                 {
                     "kind": "OUI",
                     "text": "20:D5:C2",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "20:E5:A4",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -23845,6 +23636,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "30:E8:B9",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "30:ED:A0",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -23910,6 +23709,14 @@
                 {
                     "kind": "OUI",
                     "text": "34:B7:DA",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "34:C9:34",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -23998,6 +23805,14 @@
                 {
                     "kind": "OUI",
                     "text": "3C:DC:75",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "3C:E2:55",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -24237,6 +24052,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "54:2B:88",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "54:32:04",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -24286,6 +24109,14 @@
                 {
                     "kind": "OUI",
                     "text": "58:8C:81",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "58:B1:45",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -24437,6 +24268,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "6C:2F:A0",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "6C:3D:D8",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -24446,6 +24285,14 @@
                 {
                     "kind": "OUI",
                     "text": "6C:B4:56",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "6C:C4:AF",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -24726,6 +24573,14 @@
                 {
                     "kind": "OUI",
                     "text": "84:CC:A8",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "84:F0:3B",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -25069,7 +24924,23 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "9C:E0:87",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "A0:20:A6",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "A0:60:25",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -25157,6 +25028,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "A4:E9:72",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "A4:F0:0F",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -25206,6 +25085,14 @@
                 {
                     "kind": "OUI",
                     "text": "AC:0B:FB",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "AC:0E:AB",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -25325,6 +25212,22 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "B4:41:16",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "B4:47:35",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "B4:8A:0A",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -25350,6 +25253,14 @@
                 {
                     "kind": "OUI",
                     "text": "B4:E6:2D",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "B4:FE:B5",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -25470,6 +25381,14 @@
                 {
                     "kind": "OUI",
                     "text": "C4:5B:BE",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "C4:9A:90",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -25637,6 +25556,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "CC:E7:32",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "D0:9A:AF",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -25710,6 +25637,14 @@
                 {
                     "kind": "OUI",
                     "text": "D8:13:2A",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "D8:23:32",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -25861,6 +25796,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "E0:C7:DB",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "E0:E2:E6",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -25949,7 +25892,23 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "E8:ED:BD",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "E8:F6:0A",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "E8:FB:99",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -26093,6 +26052,22 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "F8:0C:4E",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "F8:42:4A",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "F8:43:EE",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -26126,6 +26101,14 @@
                 {
                     "kind": "OUI",
                     "text": "FC:B4:67",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "FC:DC:55",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -26366,6 +26349,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "58:30:AC",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "58:D3:91",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -26543,6 +26534,14 @@
                 {
                     "kind": "OUI",
                     "text": "A0:ED:FB",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "A4:72:58",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -26765,31 +26764,6 @@
             "attentionNote": "",
             "builtIn": true,
             "kind": "HOME"
-        },
-        {
-            "attentionNote": "",
-            "builtIn": true,
-            "clusterByOui": false,
-            "colorIndex": 4,
-            "enabled": true,
-            "id": "fleet-bthome",
-            "kind": "HOME",
-            "matchAny": true,
-            "minPeers": 0,
-            "name": "BTHome device",
-            "notes": "Protocol-level match: BTHome v2 advertisement (service UUID FCD2 in the Bluetooth SIG member registry, allocated to Allterco Robotics; BTHome spec at bthome.io). Common for DIY and flashed Xiaomi/Qingping sensors. Identifies the protocol, not a brand.",
-            "peerWindowSec": 60,
-            "rules": [
-                {
-                    "companyId": 0,
-                    "dataPrefixHex": "",
-                    "enabled": true,
-                    "kind": "SERVICE_UUID",
-                    "radio": "BLE",
-                    "text": "FCD2"
-                }
-            ],
-            "sequentialMac": false
         },
         {
             "attentionNote": "",
