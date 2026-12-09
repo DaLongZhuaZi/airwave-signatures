@@ -1,16 +1,16 @@
 {
-  "builtAt": "2026-12-09T09:30:17Z",
+  "builtAt": "2026-12-09T09:43:15Z",
   "catalogVersion": 142,
   "catalog": {
     "file": "fieldwatch-signatures-v2.json",
     "fleets": 814,
-    "rules": 11349,
-    "sha256": "fcb5b7a1b593e12fc8fdb6aef67e79f299ca946e132e9e3e3110cd03614e1b15"
+    "rules": 11430,
+    "sha256": "2fd9432e261249d9e3795b7c744257940e31c2a007cf2247b4107c840089059c"
   },
   "cnPack": {
     "file": "cn-pack.json",
-    "fleets": 152,
-    "sha256": "789145f2fd396ce88b4c4de81af65fd6556ecc901ad65e5173585ed01a93e101"
+    "fleets": 155,
+    "sha256": "0a38e48061a1ed005fa477562b016d055d8a4cb5e51fb197234b2072efba3017"
   },
   "sources": {
     "upstream": {
@@ -373,19 +373,21 @@
         }
       },
       "augmented_fleets": {
+        "fleet-midea": 57,
+        "fleet-gree": 7,
+        "fleet-ezviz": 17,
         "fleet-dahua": 34,
         "fleet-hikvision": 86,
         "fleet-tuya": 44,
         "fleet-dji": 17,
         "fleet-insta360": 1
       },
-      "skipped_existing_fleet": [
-        "Midea",
-        "Gree",
-        "EZVIZ"
-      ]
+      "skipped_existing_fleet": []
     },
     "ieee_vendors_augmented": {
+      "fleet-midea": 57,
+      "fleet-gree": 7,
+      "fleet-ezviz": 17,
       "fleet-dahua": 34,
       "fleet-hikvision": 86,
       "fleet-tuya": 44,
