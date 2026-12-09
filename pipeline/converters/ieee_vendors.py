@@ -13,6 +13,7 @@ MAC_PREFIX 也只有 1 条）。
     "name_globs": ["Honor*", "HONOR*"],    # 设备名/SSID 匹配（新建时）
     "kind": "PHONE", "colorIndex": 6,
     "augment": "Honor"                    # 非空 = 把 OUI 规则增补进这个已有 fleet 名（不新建）
+    "augment_if_present": true           # 同名 fleet 支持独立规则时增补；否则保留本地 fleet
     "notes": "..."
   }
 匹配纪律：org_patterns 必须能在 probe 报告里逐条对上实际组织名，
@@ -53,10 +54,11 @@ def oui_rules(ouis):
 def convert(cache_dir, config_path, catalog):
     """返回 (new_fleets, augments, stats)。
 
-    augments: {existing_fleet_id: [OUI rules to append]}
+    augments: {existing_fleet_id: [rules to append]}
     """
     mal = load_mal(cache_dir)
-    config = json.load(open(config_path, encoding='utf-8'))
+    with open(config_path, encoding='utf-8') as fh:
+        config = json.load(fh)
     existing_by_name = {}
     existing_rule_keys = set()
     for fleet in catalog.get('fleets', []):
@@ -99,20 +101,34 @@ def convert(cache_dir, config_path, catalog):
                 augments[target['id']] = fresh
                 stats['augmented_fleets'][target['id']] = len(fresh)
             continue
-        if vendor['name'].lower() in existing_by_name:
-            stats['skipped_existing_fleet'].append(vendor['name'])
-            continue
-        fleet_rules = []
-        for glob in vendor.get('name_globs', []):
-            fleet_rules.append({
-                'kind': 'NAME_GLOB',
-                'text': glob,
-                'companyId': 0,
-                'dataPrefixHex': '',
-                'radio': 'WIFI',
-                'enabled': True,
-            })
+        fleet_rules = [{
+            'kind': 'NAME_GLOB',
+            'text': glob,
+            'companyId': 0,
+            'dataPrefixHex': '',
+            'radio': 'WIFI',
+            'enabled': True,
+        } for glob in vendor.get('name_globs', [])]
         fleet_rules.extend(rules)
+        target = existing_by_name.get(vendor['name'].lower())
+        if target is not None:
+            if not vendor.get('augment_if_present'):
+                stats['skipped_existing_fleet'].append(vendor['name'])
+                continue
+            # 不把独立识别规则并入 AND、多设备门槛或禁用的上游 fleet。
+            if target.get('enabled', True) and target.get('matchAny', True) and not (
+                    target.get('minPeers') or target.get('clusterByOui') or target.get('sequentialMac')):
+                existing = {
+                    (r.get('kind'), (r.get('text') or '').upper(), r.get('radio'))
+                    for r in target.get('rules', []) if r.get('enabled', True)
+                }
+                fresh = [r for r in fleet_rules
+                         if (r['kind'], r['text'].upper(), r['radio']) not in existing
+                         and (r['kind'], r['text'].upper(), None) not in existing]
+                if fresh:
+                    augments[target['id']] = fresh
+                    stats['augmented_fleets'][target['id']] = len(fresh)
+                continue
         new_fleets.append({
             'id': vendor['id'],
             'name': vendor['name'],
