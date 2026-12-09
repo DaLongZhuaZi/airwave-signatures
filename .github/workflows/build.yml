@@ -20,27 +20,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Build all
-        run: sh pipeline/build_all.sh
+      - name: Test weekly refresh
+        run: python3 -m unittest discover -s pipeline
 
-      - name: Bump catalog version if dist changed
-        id: diff
-        run: |
-          # dist_changed.py 忽略构建时间戳（catalog 的 exportedAt、radiodb 的 builtYmd），
-          # 只有数据实质变化才发版，避免每周空转 PR。
-          if python3 pipeline/dist_changed.py; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            V=$(cat pipeline/VERSION)
-            echo $((V + 1)) > pipeline/VERSION
-            python3 pipeline/build_catalog.py
-            python3 pipeline/validate_catalog.py
-          else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "No data changes."
-          fi
-
+      - name: Build and validate weekly refresh
+        id: refresh
+        run: sh pipeline/build_all.sh --weekly
       - name: Open update PR
-        if: steps.diff.outputs.changed == 'true'
+        if: github.ref == 'refs/heads/main' && steps.refresh.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

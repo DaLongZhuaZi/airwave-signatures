@@ -14,7 +14,7 @@ sources:
     url: "https://github.com/theengs/decoder (src/devices/*.h)"
     license: "GPL-3.0 (device definition data; converted rules are factual identifiers)"
     role: "BLE 设备指纹富化（pipeline/converters/theengs.py）"
-    fetch: "GitHub contents API listing + raw .h files -> .cache/theengs-devices/"
+    fetch: "GitHub codeload development tarball (src/devices/*.h) -> .cache/theengs-devices/"
 
   - id: xiaomi-ble
     name: "Bluetooth-Devices/xiaomi-ble DEVICE_TYPES (Home Assistant ecosystem)"
