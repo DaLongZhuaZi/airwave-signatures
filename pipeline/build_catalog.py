@@ -6,8 +6,8 @@
   cn-pack.json                   仅国内相关新增/增补 fleet 的可导入包（供上游 Fieldwatch 用户）
   manifest.json                  版本、条数、来源统计、SHA-256（radiodb 在 build_all 里补）
 
-catalogVersion 由 pipeline/VERSION 决定（单调递增，发布时 +1），不随上游版本号走，
-避免重演「App 内置 89、更新源 88」的倒退。
+catalogVersion 由 pipeline/VERSION 决定；周更仅在数据变化时将版本推进到
+已发布版本和本次上游版本之上，防止客户端收到倒退的版本。
 """
 import hashlib
 import json

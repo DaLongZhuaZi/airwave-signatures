@@ -5,6 +5,9 @@
 注意：IEEE 的 standards-oui 对默认 UA 返回 HTTP 418，必须带浏览器 UA。
 """
 import os
+import shutil
+import tarfile
+import tempfile
 import sys
 import urllib.request
 
@@ -21,9 +24,6 @@ FILES = {
     # 上游 Fieldwatch（Android）签名目录
     "upstream-catalog.json":
         "https://raw.githubusercontent.com/OffGridPete/Fieldwatch/main/dist/fieldwatch-signatures-v2.json",
-    # Theengs Decoder 设备定义（逐个 .h 在 fetch_theengs() 里按 listing 抓）
-    "theengs-listing.json":
-        "https://api.github.com/repos/theengs/decoder/contents/src/devices",
     # Home Assistant 生态的小米 MiBeacon 产品表（Bluetooth-Devices/xiaomi-ble）
     "xiaomi-ble-devices.py":
         "https://raw.githubusercontent.com/Bluetooth-Devices/xiaomi-ble/main/src/xiaomi_ble/devices.py",
@@ -62,7 +62,7 @@ FILES = {
         "https://raw.githubusercontent.com/DaLongZhuaZi/airwavefootprints/main/entry/src/main/resources/rawfile/lookups/radiodb.bin",
 }
 
-THEENGS_RAW = "https://raw.githubusercontent.com/theengs/decoder/development/src/devices/"
+THEENGS_ARCHIVE = "https://codeload.github.com/theengs/decoder/tar.gz/refs/heads/development"
 
 
 def fetch(url: str, path: str, retries: int = 3) -> str:
@@ -91,33 +91,36 @@ def fetch(url: str, path: str, retries: int = 3) -> str:
 
 
 def fetch_theengs(cache: str) -> int:
-    import json
-    listing = fetch(FILES["theengs-listing.json"], os.path.join(cache, "theengs-listing.json"))
-    entries = json.load(open(listing, encoding="utf-8"))
-    count = 0
-    failed = 0
-    for entry in entries:
-        name = entry.get("name") or ""
-        if not name.endswith(".h"):
-            continue
-        # 优先用 listing 自带的 download_url（与 listing 同分支），避免分支漂移 404
-        url = entry.get("download_url") or (THEENGS_RAW + name)
-        try:
-            fetch(url, os.path.join(cache, "theengs-devices", name))
-            count += 1
-        except Exception as exc:  # 单个文件失败不阻断整批
-            failed += 1
-            sys.stderr.write(f"  WARN: theengs {name} fetch failed ({exc})\n")
-    if failed:
-        sys.stderr.write(f"  WARN: theengs {failed} files failed\n")
+    archive = fetch(THEENGS_ARCHIVE, os.path.join(cache, "theengs-development.tar.gz"))
+    dest = os.path.join(cache, "theengs-devices")
+    # 只复制目标目录下的常规头文件。不解包路径、链接或其他内容。
+    with tempfile.TemporaryDirectory(dir=cache, prefix="theengs-") as staging:
+        headers = os.path.join(staging, "headers")
+        os.mkdir(headers)
+        count = 0
+        with tarfile.open(archive, "r:gz") as snapshot:
+            for member in snapshot:
+                parts = member.name.split("/")
+                if (not member.isfile() or len(parts) != 4
+                        or parts[1:3] != ["src", "devices"]
+                        or not parts[-1].endswith(".h") or "\\" in parts[-1]):
+                    continue
+                with snapshot.extractfile(member) as src, open(
+                        os.path.join(headers, parts[-1]), "xb") as out:
+                    shutil.copyfileobj(src, out)
+                count += 1
+        if not count:
+            raise RuntimeError("Theengs archive has no src/devices/*.h files")
+        # 不保留旧快照里已删除的设备。完整读取新快照后才替换目录。
+        if os.path.isdir(dest):
+            shutil.rmtree(dest)
+        os.rename(headers, dest)
     return count
 
 
 def main() -> None:
     os.makedirs(CACHE, exist_ok=True)
     for name, url in FILES.items():
-        if name == "theengs-listing.json":
-            continue
         if name == "manuf":
             try:
                 fetch(url, os.path.join(CACHE, name), retries=1)
