@@ -1,32 +1,32 @@
 {
-  "builtAt": "2026-12-09T09:43:15Z",
-  "catalogVersion": 142,
+  "builtAt": "2026-12-14T19:11:47Z",
+  "catalogVersion": 156,
   "catalog": {
     "file": "fieldwatch-signatures-v2.json",
-    "fleets": 814,
-    "rules": 11430,
-    "sha256": "2fd9432e261249d9e3795b7c744257940e31c2a007cf2247b4107c840089059c"
+    "fleets": 860,
+    "rules": 11524,
+    "sha256": "5bcbf26e59d027f36c3a30c095a685a2ca86fddf949cf72848b3dd59368f28eb"
   },
   "cnPack": {
     "file": "cn-pack.json",
-    "fleets": 155,
-    "sha256": "0a38e48061a1ed005fa477562b016d055d8a4cb5e51fb197234b2072efba3017"
+    "fleets": 156,
+    "sha256": "006790f592660ffaefaa6456c87cf436f2a6cb6ced24bcdbe0ce4d7c16bc229d"
   },
   "sources": {
     "upstream": {
-      "catalogVersion": 141,
-      "fleets": 460
+      "catalogVersion": 155,
+      "fleets": 509
     },
     "theengs": {
-      "added": 120,
+      "added": 117,
       "devices_parsed": 151,
-      "skipped_existing_or_covered": 14,
+      "skipped_existing_or_covered": 17,
       "skipped_unexpressible": 17
     },
     "xiaomi_mibeacon": {
-      "added": 86,
-      "product_ids": 98,
-      "fleets": 86
+      "added": 87,
+      "product_ids": 99,
+      "fleets": 87
     },
     "ieee_vendors_new": {
       "added": 35
@@ -34,7 +34,7 @@
     "ieee_vendors": {
       "vendors": {
         "Honor": {
-          "oui_count": 64,
+          "oui_count": 66,
           "org_names": [
             "Honor Device Co., Ltd."
           ]
@@ -109,7 +109,7 @@
           ]
         },
         "Xiaomi": {
-          "oui_count": 351,
+          "oui_count": 353,
           "org_names": [
             "Beijing Xiaomi Electronics Co., Ltd.",
             "Beijing Xiaomi Electronics Co.,Ltd",
@@ -429,7 +429,7 @@
       "models": 7
     },
     "blemonitor": {
-      "added": 21,
+      "added": 20,
       "table_fleets": 21
     },
     "manual": {
@@ -439,15 +439,15 @@
   },
   "radiodb": {
     "file": "radiodb.bin",
-    "builtYmd": 20261209,
+    "builtYmd": 20261214,
     "sections": {
-      "mal": 40664,
-      "cid": 230,
-      "long": 14058,
-      "btc": 4090,
+      "mal": 40691,
+      "cid": 232,
+      "long": 14085,
+      "btc": 4083,
       "app": 342,
-      "uuid": 810
+      "uuid": 805
     },
-    "sha256": "21648d53881dc04ad18bc498a074bbcd2fe9d86ff2e433d010b4dd480ee209f7"
+    "sha256": "7583aef4ff2d944b01db368cf785a85cb5cd515f4b3dae5bc82541313478b5f5"
   }
 }
