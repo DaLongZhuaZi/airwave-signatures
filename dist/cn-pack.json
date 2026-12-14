@@ -1,9 +1,9 @@
 {
     "format": "fieldwatch-signatures",
     "formatVersion": 1,
-    "exportedAt": "2026-12-09T09:43:15Z",
+    "exportedAt": "2026-12-14T19:11:47Z",
     "appVersion": "stock",
-    "catalogVersion": 142,
+    "catalogVersion": 156,
     "fleets": [
         {
             "id": "fleet-dahua",
@@ -3821,6 +3821,32 @@
             "kind": "HEALTH"
         },
         {
+            "id": "fleet-mibeacon-mjtzc05ym",
+            "name": "Xiaomi MJTZC05YM",
+            "enabled": true,
+            "matchAny": true,
+            "colorIndex": 4,
+            "rules": [
+                {
+                    "kind": "SERVICE_DATA",
+                    "text": "FE95",
+                    "companyId": 0,
+                    "dataPrefixHex": "988C",
+                    "radio": "BLE",
+                    "enabled": true,
+                    "offset": 2
+                }
+            ],
+            "minPeers": 0,
+            "peerWindowSec": 60,
+            "clusterByOui": false,
+            "sequentialMac": false,
+            "notes": "MiBeacon product 0x8C98 (Body Composition Scale 4 Pro). FE95 service data, product ID at offset 2. Source: Bluetooth-Devices/xiaomi-ble DEVICE_TYPES.",
+            "attentionNote": "",
+            "builtIn": true,
+            "kind": "HEALTH"
+        },
+        {
             "id": "fleet-mibeacon-mjwsd05mmc",
             "name": "Xiaomi MJWSD05MMC",
             "enabled": true,
@@ -5150,6 +5176,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "48:FA:E8",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "50:48:77",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -5343,6 +5377,14 @@
                 {
                     "kind": "OUI",
                     "text": "A0:FB:83",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "A8:ED:69",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
@@ -15480,6 +15522,14 @@
                 },
                 {
                     "kind": "OUI",
+                    "text": "3C:EF:59",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
                     "text": "40:08:77",
                     "companyId": 0,
                     "dataPrefixHex": "",
@@ -16713,6 +16763,14 @@
                 {
                     "kind": "OUI",
                     "text": "AC:1E:9E",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "OUI",
+                    "text": "AC:6F:73",
                     "companyId": 0,
                     "dataPrefixHex": "",
                     "radio": "WIFI",
