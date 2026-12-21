@@ -1,32 +1,32 @@
 {
-  "builtAt": "2026-12-09T09:43:15Z",
-  "catalogVersion": 142,
+  "builtAt": "2026-12-21T10:31:48Z",
+  "catalogVersion": 171,
   "catalog": {
     "file": "fieldwatch-signatures-v2.json",
-    "fleets": 814,
-    "rules": 11430,
-    "sha256": "2fd9432e261249d9e3795b7c744257940e31c2a007cf2247b4107c840089059c"
+    "fleets": 910,
+    "rules": 11614,
+    "sha256": "1a8ae33989c61c725d66d689d55b4c07c63a129d3a48a2f628a2c9fa0137e3fc"
   },
   "cnPack": {
     "file": "cn-pack.json",
-    "fleets": 155,
-    "sha256": "0a38e48061a1ed005fa477562b016d055d8a4cb5e51fb197234b2072efba3017"
+    "fleets": 156,
+    "sha256": "1e9f30dfa69f7bf5160222a65e197cec2941f0117e61879d29f75f8c0b1c8619"
   },
   "sources": {
     "upstream": {
-      "catalogVersion": 141,
-      "fleets": 460
+      "catalogVersion": 170,
+      "fleets": 559
     },
     "theengs": {
-      "added": 120,
+      "added": 117,
       "devices_parsed": 151,
-      "skipped_existing_or_covered": 14,
+      "skipped_existing_or_covered": 17,
       "skipped_unexpressible": 17
     },
     "xiaomi_mibeacon": {
-      "added": 86,
-      "product_ids": 98,
-      "fleets": 86
+      "added": 87,
+      "product_ids": 99,
+      "fleets": 87
     },
     "ieee_vendors_new": {
       "added": 35
@@ -34,7 +34,7 @@
     "ieee_vendors": {
       "vendors": {
         "Honor": {
-          "oui_count": 64,
+          "oui_count": 66,
           "org_names": [
             "Honor Device Co., Ltd."
           ]
@@ -75,7 +75,7 @@
           ]
         },
         "ZTE": {
-          "oui_count": 508,
+          "oui_count": 511,
           "org_names": [
             "zte corporation"
           ]
@@ -109,7 +109,7 @@
           ]
         },
         "Xiaomi": {
-          "oui_count": 351,
+          "oui_count": 354,
           "org_names": [
             "Beijing Xiaomi Electronics Co., Ltd.",
             "Beijing Xiaomi Electronics Co.,Ltd",
@@ -202,7 +202,7 @@
           ]
         },
         "Skyworth": {
-          "oui_count": 87,
+          "oui_count": 88,
           "org_names": [
             "Shenzhen Skyworth Digital  Technology  CO., Ltd",
             "Shenzhen Skyworth Display Technologies Co.,Ltd",
@@ -220,9 +220,10 @@
           ]
         },
         "Changhong": {
-          "oui_count": 15,
+          "oui_count": 16,
           "org_names": [
             "CHANGHONG (HONGKONG) TRADING LIMITED",
+            "SICHUAN CHANGHONG ELECTRIC CO LTD",
             "Sichuan Changhong Electric Ltd.",
             "Sichuan Changhong Network Technologies Co., Ltd."
           ]
@@ -270,7 +271,7 @@
           ]
         },
         "Anker": {
-          "oui_count": 6,
+          "oui_count": 7,
           "org_names": [
             "Fantasia Trading LLC"
           ]
@@ -316,7 +317,7 @@
           ]
         },
         "Espressif module": {
-          "oui_count": 386,
+          "oui_count": 388,
           "org_names": [
             "Espressif Inc.",
             "Espressif Systems (Singapore) Pte. Ltd"
@@ -357,7 +358,7 @@
           ]
         },
         "DJI (augment)": {
-          "oui_count": 17,
+          "oui_count": 18,
           "org_names": [
             "DJI BAIWANG TECHNOLOGY CO LTD",
             "DJI Osmo Technology Co., Ltd.",
@@ -379,7 +380,7 @@
         "fleet-dahua": 34,
         "fleet-hikvision": 86,
         "fleet-tuya": 44,
-        "fleet-dji": 17,
+        "fleet-dji": 18,
         "fleet-insta360": 1
       },
       "skipped_existing_fleet": []
@@ -391,7 +392,7 @@
       "fleet-dahua": 34,
       "fleet-hikvision": 86,
       "fleet-tuya": 44,
-      "fleet-dji": 17,
+      "fleet-dji": 18,
       "fleet-insta360": 1
     },
     "fastpair": {
@@ -429,7 +430,7 @@
       "models": 7
     },
     "blemonitor": {
-      "added": 21,
+      "added": 20,
       "table_fleets": 21
     },
     "manual": {
@@ -439,15 +440,15 @@
   },
   "radiodb": {
     "file": "radiodb.bin",
-    "builtYmd": 20261209,
+    "builtYmd": 20261221,
     "sections": {
-      "mal": 40664,
-      "cid": 230,
-      "long": 14058,
-      "btc": 4090,
+      "mal": 40756,
+      "cid": 233,
+      "long": 14110,
+      "btc": 4086,
       "app": 342,
-      "uuid": 810
+      "uuid": 808
     },
-    "sha256": "21648d53881dc04ad18bc498a074bbcd2fe9d86ff2e433d010b4dd480ee209f7"
+    "sha256": "a7c76d61a402362e123af61249056c376545d644c37776d50995ffd9a1bc0161"
   }
 }
